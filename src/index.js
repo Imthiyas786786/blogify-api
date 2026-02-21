@@ -1,9 +1,18 @@
-const getAllPosts = (req, res) => {
-  const posts = [
-    { id: 1, title: "First Post" },
-    { id: 2, title: "Second Post" }
-  ];
-  res.status(200).json({ success: true, data: posts });
-};
+// src/index.js
+const express = require('express');
+const app = express();
 
-module.exports = { getAllPosts };
+// Import posts router
+const postsRouter = require('./routes/posts.routes');
+
+// Mount router at /api/v1/posts
+app.use('/api/v1/posts', postsRouter);
+
+app.get('/', (req, res) => {
+  res.send('Welcome to Blogify API');
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});

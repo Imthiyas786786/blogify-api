@@ -1,4 +1,5 @@
-// Example controller functions
+// src/controllers/posts.controller.js
+
 const getAllPosts = (req, res) => {
   const posts = [
     { id: 1, title: "First Post" },
@@ -7,10 +8,12 @@ const getAllPosts = (req, res) => {
   res.status(200).json({ success: true, data: posts });
 };
 
-const getPostById = (req, res) => {
-  const { id } = req.params;
-  const post = { id, title: `Post ${id}` };
-  res.status(200).json({ success: true, data: post });
+const getPostById = async (req, res) => {
+  const { postId } = req.params;
+  res.status(200).json({
+    success: true,
+    message: `Fetching data for post with ID: ${postId}`
+  });
 };
 
 module.exports = { getAllPosts, getPostById };
