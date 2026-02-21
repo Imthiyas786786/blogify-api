@@ -3,10 +3,14 @@ const app = express();
 
 const postsRouter = require('./routes/posts.routes');
 
+console.log("✅ index.js loaded"); // Debug log
+
+// Mount posts router
 app.use('/api/v1/posts', postsRouter);
 
 app.get('/', (req, res) => {
-    res.send('Welcome to Blogify API');
+    console.log("➡️ GET / hit"); // Debug log
+    res.send('<h1>Welcome to Blogify API</h1><p><a href="/api/v1/posts">View posts</a></p>');
 });
 
 const PORT = 3000;
