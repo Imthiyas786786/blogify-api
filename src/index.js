@@ -1,10 +1,9 @@
-const http = require('http');
+const getAllPosts = (req, res) => {
+  const posts = [
+    { id: 1, title: "First Post" },
+    { id: 2, title: "Second Post" }
+  ];
+  res.status(200).json({ success: true, data: posts });
+};
 
-const server = http.createServer((req, res) => {
-  res.writeHead(200, { 'Content-Type': 'text/plain' });
-  res.end('Blogify API server is running');
-});
-
-server.listen(3000, () => {
-  console.log('Server started on http://localhost:3000');
-});
+module.exports = { getAllPosts };
